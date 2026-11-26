@@ -108,11 +108,13 @@ step_1_dependencies() {
 # ---------------------------------------------------------------------------
 
 step_2_dhruva_dock() {
-    local dhruva_version="v4.1"
+    local dhruva_version="v5.2.2"
     log "Etapa 2: instalando a dock Dhruva ($dhruva_version, zip oficial da release)"
     local uuid="dhruva@narkagni"
     local zip_path="$WORK_DIR/dhruva@narkagni.zip"
 
+    # Testada no GNOME 51 (Fedora 45). A v4.1 tem um bug na pílula de música: clicar em
+    # próxima/pausa também ativa o ícone vizinho da dock (issue 87 da Dhruva, corrigido depois).
     # Versão fixada de propósito, em vez de "latest": a v3.1 foi publicada com
     # o schema sem as chaves autohide-animation-speed e window-effect-speed que
     # o código lê, o que derrubou a dock e a janela de preferências. Pra subir

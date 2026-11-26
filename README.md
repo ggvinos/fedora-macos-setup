@@ -5,8 +5,10 @@ real, tema visual completo, blur, cantos arredondados, launcher estilo
 Spotlight e um painel superior transparente sem aquelas "cápsulas" atrás dos
 ícones.
 
-Testado em **Fedora 43, GNOME Shell 49, sessão Wayland**. Deve funcionar em
-versões próximas, mas sem garantia.
+Testado em **Fedora 43 (GNOME Shell 49)** e **Fedora 45 (GNOME Shell 51)**, sessão
+Wayland. Deve funcionar em versões próximas, mas sem garantia. No GNOME 51 algumas
+extensões extras ainda não declaram suporte: veja a tabela em
+[EXTENSOES-EXTRAS.md](EXTENSOES-EXTRAS.md).
 
 ## O que isso instala
 
@@ -36,6 +38,11 @@ cd fedora-macos-setup
 chmod +x install.sh
 ./install.sh
 ```
+
+Dica para fazer **um logout só**: as etapas 2 e 5 instalam extensões novas e pausam pedindo
+logout. Rode `./install.sh step 1`, depois `step 2`, `3`, `4` e `5` em sequência, faça o
+logout uma vez, e então rode `step 2`, `step 5`, `step 6` e `step 7` (as etapas 2 e 5
+repetem só para ativar as extensões).
 
 O script é dividido em **7 etapas**. Rode `./install.sh`, ele executa a
 próxima etapa pendente e para. Duas das etapas (dock e extensões) exigem
@@ -117,7 +124,25 @@ execução. Corrigi e mandei como [PR](https://github.com/NarkAgni/dhruva/pull/6
 mergeado upstream em 02/09/2026. Por isso o patch foi removido deste repo e
 o script agora só liga o toggle (`scroll-action-app`).
 
-A versão da Dhruva fica **fixada** no `install.sh` (variável `dhruva_version`, hoje v4.1) em vez de usar sempre a última. A v3.1 foi publicada com o schema sem duas chaves que o código lê e quebrou a dock e as preferências; o script confere essas chaves depois de instalar e aborta se faltarem.
+A versão da Dhruva fica **fixada** no `install.sh` (variável `dhruva_version`, hoje v5.2.2, testada no GNOME 51; a v4.1 tem um bug na pílula de música, em que clicar em próxima/pausa também ativa o ícone vizinho da dock) em vez de usar sempre a última. A v3.1 foi publicada com o schema sem duas chaves que o código lê e quebrou a dock e as preferências; o script confere essas chaves depois de instalar e aborta se faltarem.
+
+## GNOME 51 e Blur my Shell 73+
+
+O Blur my Shell 73 em diante liga o **blur de popups** por padrão, e isso conflita com o
+MacTahoe no menu do sistema (Wi-Fi, Bluetooth, brilho, modo de energia). Sintomas e causas:
+
+| Sintoma | Causa | Chave (dconf, `/org/gnome/shell/extensions/blur-my-shell/`) |
+|---|---|---|
+| Sem blur no modo de energia Economia | opção `power-saver` pausa todo o blur nesse perfil | `power-saver` = false |
+| Botões do menu inteiros azuis, seta azul | o CSS da extensão sobrescreve o estilo dos botões do MacTahoe | `popup/override-background` = false |
+| Retângulo embaçado sobrando abaixo do menu | blur do painel de submenus, desenhado mesmo fechado | `popup/blur-submenus` = false |
+
+A etapa 6 (`patches/configure_blur_my_shell.py`) e o `dconf/restore.sh` já aplicam as três.
+Com `power-saver` falso o blur continua na Economia, o que gasta um pouco mais de bateria:
+`dconf write /org/gnome/shell/extensions/blur-my-shell/power-saver true` desfaz.
+
+Outro cuidado: o nome de fonte `Inter` sozinho **não resolve** (o `fc-match` cai em Noto Sans).
+O nome correto da fonte variável é `Inter Variable`, já usado no dump do dconf.
 
 ## Não incluído de propósito
 

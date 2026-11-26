@@ -20,4 +20,11 @@ dconf load /org/gnome/shell/                         < shell.ini
 dconf load /org/gnome/shell/extensions/              < shell-extensions.ini
 dconf load /org/gnome/desktop/peripherals/           < peripherals.ini
 
+# Chaves que o dump nao cobre (ver README, secao "GNOME 51"):
+dconf write /org/gnome/shell/extensions/dhruva/hybrid-panel-mode false
+dconf write /org/gnome/shell/extensions/dhruva/blur-enabled false
+dconf write /org/gnome/shell/extensions/blur-my-shell/power-saver false
+dconf write /org/gnome/shell/extensions/blur-my-shell/popup/blur-submenus false
+dconf write /org/gnome/shell/extensions/blur-my-shell/popup/override-background false
+
 echo "Pronto. Faça logout/login pra tudo (favoritos, tema, extensões) recarregar."

@@ -28,6 +28,33 @@ Repositórios de origem, caso a Extension Manager não encontre:
 - https://github.com/Rafostar/gnome-shell-extension-pip-on-top
 - https://github.com/Tudmotu/gnome-shell-extension-clipboard-indicator
 
+### Compatibilidade com o GNOME 51 (conferido em 25/11/2026)
+
+Checado na API do extensions.gnome.org (`extension-info/?pk=ID&shell_version=51`) e no
+`metadata.json` de cada uma. As que não declaram o 51 não devem ser forçadas.
+
+| Extensão | GNOME 51 |
+|---|---|
+| Dhruva, Blur my Shell, Rounded Window Corners Reborn | sim |
+| Tiling Assistant, Burn My Windows, Clipboard Indicator | sim |
+| Boost Volume (até 50), Volume Mixer (até 41), Spotify Controls (até 50), PiP on top (até 50), Restartto (até 50) | **não declaram o 51**: pule e reveja depois |
+
+Nomes na lista `enabled-extensions` do `dconf/shell.ini` que não estiverem instalados são
+ignorados pelo GNOME Shell, então não precisa editar o dump.
+
+**Burn My Windows** anima abrir/fechar janelas com fogo por padrão. Se incomodar:
+`gnome-extensions disable burn-my-windows@schneegans.github.com`.
+
+Para instalar uma extensão do EGO pela linha de comando, já na versão certa do Shell:
+
+```bash
+V=$(gnome-shell --version | grep -oP '\d+' | head -1)
+DL=$(curl -sL "https://extensions.gnome.org/extension-info/?pk=PK&shell_version=$V" | python3 -c "import sys,json;print(json.load(sys.stdin)['download_url'])")
+curl -sL -o ext.zip "https://extensions.gnome.org$DL" && gnome-extensions install -f ext.zip
+```
+
+Extensão nova só é vista pelo `gnome-extensions` depois de logout e login.
+
 ## Via dnf (pacotes do próprio Fedora)
 
 ```bash
